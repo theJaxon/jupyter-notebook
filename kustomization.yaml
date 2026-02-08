@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: jupyter-notebook
+labels:
+  - includeSelectors: true
+    pairs:
+      app: jupyter-notebook
+commonAnnotations:
+  official_repo: https://github.com/jupyter/docker-stacks
+  container_registry_url: https://quay.io/repository/jupyter/base-notebook?tab=tags
+  documentation: https://jupyter-docker-stacks.readthedocs.io/en/latest/using/selecting.html
+resources:
+- namespace.yaml
+- service.yaml
+- statefulset.yaml

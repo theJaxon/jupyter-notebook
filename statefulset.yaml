@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: jupyter-notebook
+spec:
+  serviceName: jupyter-notebook
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jupyter-notebook
+  template:
+    metadata:
+      labels:
+        app: jupyter-notebook
+    spec:
+      containers:
+      - name: jupyter-notebook
+        image: quay.io/jupyter/base-notebook:aarch64-notebook-7.5.3
+        ports:
+        - containerPort: 8888
+        env:
+          - name: JUPYTER_ENABLE_LAB
+            value: "yes"
+          - name: PIP_TARGET
+            value: "/home/mkube/work/python_libs"
+          - name: PYTHONPATH
+            value: "/home/mkube/work/python_libs"
+        args: ["start-notebook.sh", "--NotebookApp.token=''"]
+        volumeMounts:
+        - name: jupyter-notebook
+          mountPath: /home/mkube/work
+  volumeClaimTemplates:
+  - metadata:
+      name: jupyter-notebook
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      resources:
+        requests:
+          storage: 10Gi
